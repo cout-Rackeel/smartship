@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry excluding="resources/" kind="src" path="src"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="C:/Log4j/commons-pool2-2.12.1/commons-pool2-2.12.1.jar"/>
+	<classpathentry kind="lib" path="C:/Log4j/commons-dbcp2-2.13.0/commons-dbcp2-2.13.0.jar"/>
+	<classpathentry kind="lib" path="C:/Log4j/log4j-core-2.25.1.jar"/>
+	<classpathentry kind="lib" path="C:/Log4j/log4j-api-2.25.1.jar"/>
+	<classpathentry kind="lib" path="C:/Log4j/log4j-jdbc-dbcp2-2.25.1.jar"/>
+	<classpathentry kind="lib" path="C:/mysql-connector-j-9.4.0/mysql-connector-j-9.4.0.jar"/>
+	<classpathentry kind="lib" path="src/resources"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>

@@ -1,0 +1,42 @@
+status = trace
+name = PropertiesConfig
+
+
+
+# DATABASE LOGGER
+appender.database.type = Jdbc
+appender.database.name = DatabaseAppender
+appender.database.tableName = logs
+appender.database.driverManager.className = com.mysql.cj.jdbc.Driver
+appender.database.driverManager.url = jdbc:mysql://localhost:3306/smartship_db
+appender.database.driverManager.username = rackeel
+appender.database.driverManager.password = password
+
+appender.database.column.event_date.isEventTimestamp = true
+appender.database.column.event_date.name = event_date
+appender.database.column.level.name = level
+appender.database.column.level.pattern = %level
+appender.database.column.logger.name = logger
+appender.database.column.logger.pattern = %logger
+appender.database.column.message.name = message
+appender.database.column.message.pattern = %message
+appender.database.column.thread.name = thread
+appender.database.column.thread.pattern = %thread
+appender.database.column.action.name = action
+appender.database.column.action.pattern = %X{action}
+
+
+
+# CONSOLE LOGGER
+appender.console.type = Console
+appender.console.name = ConsoleAppender
+appender.console.layout.type = PatternLayout
+appender.console.layout.pattern = %d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n
+
+
+rootLogger.level = info
+rootLogger.appenderRefs = console, database
+rootLogger.appenderRef.console.ref = ConsoleAppender
+rootLogger.appenderRef.database.ref = DatabaseAppender
+
+

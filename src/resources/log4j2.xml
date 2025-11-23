@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <!-- Console Appender -->
+        <Console name="ConsoleAppender" target="SYSTEM_OUT">
+            <PatternLayout pattern="[%d{yyyy-MM-dd HH:mm:ss}] [%level] [%thread] %logger - %msg [action=%X{action}]%n"/>
+        </Console>
+
+        <!-- JDBC Appender -->
+        <Jdbc name="DatabaseAppender" tableName="logs">
+            <ConnectionFactory class="util.DBConnection" method="getConnection"></ConnectionFactory>
+            <Column name="event_date" isEventTimestamp="true"/>
+            <Column name="logger" pattern="%logger"/>
+            <Column name="level" pattern="%level"/>
+            <Column name="message" pattern="%message"/>
+            <Column name="thread" pattern="%thread"/>
+            <Column name="action" pattern="%X{action}"/>
+        </Jdbc>
+    </Appenders>
+
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="DatabaseAppender"/>
+        </Root>
+    </Loggers>
+</Configuration>
